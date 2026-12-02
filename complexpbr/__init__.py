@@ -250,8 +250,8 @@ def copy_to_dist():
     (Path('min_v.vert')).write_text(s_vert)
     (Path('min_f.frag')).write_text(s_frag)
             
-def apply_shader(node=None,intensity=1.0,env_cam_pos=None,env_res=256,lut_fill=[1.0,0.0,0.0],complexpbr_z_tracking=False,
-custom_dir='',default_lighting=False,shadow_boost=0.0,soft_shadow_samples=0,dist=False):
+def apply_shader(node=None,intensity=1.0,env_cam_pos=None,env_res=1024,lut_fill=[1.0,0.0,0.0],complexpbr_z_tracking=False,
+custom_dir='',default_lighting=False,shadow_boost=0.3,soft_shadow_samples=0,cubebuff=True,dist=False):
     global complexpbr_init
     
     base.complexpbr_custom_dir = custom_dir
@@ -286,6 +286,10 @@ custom_dir='',default_lighting=False,shadow_boost=0.0,soft_shadow_samples=0,dist
             complexpbr_default_lighting()
         except:
             print('complexpbr message: Default lighting setup failed.')
+    # Modification to make rendering "work" more of the time in a lot of scenarios where the model is black.
+    if cubebuff:
+        set_cubebuff_active()
+    
     
 def append_shader(node=None,frag_body_mod='',frag_main_mod='',vert_body_mod='',vert_main_mod='',intensity=1.0,env_cam_pos=None,
 env_res=256,lut_fill=[1.0,0.0,0.0],complexpbr_z_tracking=False,shadow_boost=0.0):
